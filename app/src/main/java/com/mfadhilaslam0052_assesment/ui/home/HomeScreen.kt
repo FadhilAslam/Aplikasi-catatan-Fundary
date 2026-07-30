@@ -2385,6 +2385,7 @@ private fun amountLabel(transaction: Transaction, locale: Locale, currency: Stri
     showSystemUi = true,
     widthDp = 390,
     heightDp = 844,
+    apiLevel = 34, // Menambahkan apiLevel 34 untuk menghindari peringatan fidelity layout pada API yang terlalu tinggi.
 )
 // Fungsi preview ini saya siapkan untuk mengecek desain home langsung dari Android Studio tanpa menjalankan aplikasi.
 @Composable
