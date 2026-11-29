@@ -1,58 +1,57 @@
-# Fundary — Personal Finance Assessment
+# Fundary — Personal Finance Android App
 
-Fundary adalah aplikasi pencatatan keuangan offline-first yang dibuat khusus untuk project assessment Android. Project ini menggunakan Kotlin, Jetpack Compose, Room, DataStore, reactive `Flow`, Material 3, serta arsitektur berlapis yang mudah diuji dan dikembangkan.
+Fundary adalah aplikasi pencatatan keuangan pribadi berbasis Android dengan pendekatan *offline-first*. Aplikasi ini membantu pengguna mencatat pemasukan dan pengeluaran harian secara cepat, terstruktur, dan reaktif tanpa bergantung pada koneksi internet.
 
-## Identitas project
+## Tangkapan Layar
 
-| Item | Nilai |
-| --- | --- |
-| App name | Fundary |
-| Application ID / bundle | `com.mfadhilaslam0052_assesment` |
-| Bahasa | English dan Bahasa Indonesia |
-| Minimum SDK | API 23 |
-| Target / Compile SDK | API 36 |
-| UI | 100% Jetpack Compose |
-| Database | Room, lokal dan reaktif |
-| Preferences | Jetpack DataStore |
+| Dashboard & Daftar Transaksi | Tambah / Edit Transaksi |
+| :---: | :---: |
+| [./docs/screenshots/dashboard.png] | [./docs/screenshots/form.png] |
 
-## Fitur utama
+## Masalah
+Banyak pengguna masih mencatat pemasukan dan pengeluaran secara manual atau tersebar di berbagai catatan, sehingga sulit memantau saldo bersih secara real-time, rentan lupa saat tidak ada koneksi internet, serta merepotkan saat mencari atau mengurutkan transaksi tertentu.
 
-- Dashboard keuangan dengan saldo bersih, total pemasukan, dan total pengeluaran.
-- Dua tampilan transaksi: `LazyColumn` (list) dan adaptive `LazyVerticalGrid` (grid).
-- Tampilan list/grid tersimpan permanen melalui DataStore.
-- Pencarian realtime dan lima pilihan sorting: terbaru, terlama, nominal terbesar, nominal terkecil, dan nama.
-- Form tambah dan edit dengan enam jenis input: tipe transaksi, judul, nominal, kategori, tanggal, dan catatan.
-- Validasi berlapis dengan feedback Toast dan pembatasan input yang aman.
-- Edit otomatis memuat seluruh data existing.
-- Hapus melalui overflow menu, dilanjutkan dialog konfirmasi.
-- Empty state dengan ilustrasi Compose khusus dan tombol aksi.
-- FAB dengan bottom content padding sehingga item terakhir tidak tertutup.
-- Per-app language switch untuk English/Bahasa Indonesia.
-- Dark mode, edge-to-edge layout, responsive phone/tablet, dan dukungan rotasi.
-- Dialog perlindungan ketika pengguna keluar dari form yang belum disimpan.
-- Unit test validator serta instrumented test CRUD Room.
+## Solusi
+Membangun aplikasi mobile Android *offline-first* menggunakan arsitektur berlapis (**UI Compose → ViewModel → Repository → Room & DataStore**). Seluruh data transaksi mengalir secara reaktif menggunakan Kotlin `Flow` sehingga setiap perubahan (tambah, ubah, hapus, pencarian, dan sorting) langsung memperbarui ringkasan saldo dan tampilan secara otomatis tanpa *refresh* manual.
 
-## Menjalankan project
+## Hasil
+- **Pencatatan lengkap & aman:** Mendukung CRUD transaksi dengan validasi berlapis, dialog konfirmasi hapus, dan dialog perlindungan saat keluar dari form yang belum disimpan.
+- **Pengalaman pengguna fleksibel:** Menyediakan tampilan *list* (`LazyColumn`) dan *grid* (`LazyVerticalGrid`) yang tersimpan permanen di DataStore, pencarian real-time, 5 mode sorting, *dark mode*, tata letak responsif (*phone/tablet* + rotasi), serta pergantian bahasa (English & Bahasa Indonesia) langsung di dalam aplikasi.
+- **Kualitas kode teruji:** Dilengkapi *unit test* untuk validasi input serta *instrumented test* untuk operasi CRUD Room.
 
-1. Buka folder `FundaryAssessment` di Android Studio.
-2. Gunakan Gradle JDK 17.
-3. Tunggu Gradle Sync selesai.
-4. Jalankan konfigurasi `app` pada emulator atau perangkat Android API 23 ke atas.
+## Teknologi yang Digunakan
+| Kategori | Teknologi |
+| :--- | :--- |
+| Bahasa Pemrograman | Kotlin |
+| UI Framework | 100% Jetpack Compose, Material 3 (Edge-to-Edge) |
+| Database Lokal | Room Database + Reactive `Flow` |
+| Penyimpanan Preferensi | Jetpack DataStore |
+| Arsitektur | Layered Architecture (MVVM + Repository Pattern) |
+| Build & Platform | Gradle Kotlin DSL, Minimum SDK API 23, Target/Compile SDK API 36 |
+| Testing | Unit Test (Validator) & Instrumented Test (Room CRUD) |
 
-Atau dari terminal:
+## Cara Menjalankan
 
+### Melalui Android Studio
+1. Clone repositori ini:
+   ```bash
+   git clone [https://github.com/FadhilAslam/Aplikasi-catatan-Fundary.git](https://github.com/FadhilAslam/Aplikasi-catatan-Fundary.git)
+   ```
+2. Buka folder proyek di **Android Studio**.
+3. Pastikan proyek menggunakan **Gradle JDK 17**, lalu tunggu hingga **Gradle Sync** selesai.
+4. Jalankan konfigurasi `app` pada emulator atau perangkat Android (minimal API 23).
+
+### Melalui Terminal
 ```bash
-# Untuk kompilasi dan membuat APK debug:
+# Kompilasi, jalankan test, dan buat APK debug:
 ./gradlew test assembleDebug
 
-# Untuk kompilasi dan langsung meng-install ke HP/emulator via ADB:
+# Kompilasi dan langsung install ke HP/emulator via ADB:
 ./gradlew installDebug
 ```
+Hasil APK debug akan tersedia di `app/build/outputs/apk/debug/app-debug.apk`.
 
-APK debug akan tersedia di `app/build/outputs/apk/debug/app-debug.apk`.
-
-## Arsitektur
-
+## Arsitektur & Struktur Proyek
 ```text
 UI (Compose screens/components)
         ↓
@@ -63,15 +62,11 @@ Repository interfaces/implementations
 Room DAO + Preferences DataStore
 ```
 
-Semua data transaksi mengalir dari Room sebagai `Flow`, digabungkan dengan preferensi dan pencarian di ViewModel, kemudian dikoleksi secara lifecycle-aware oleh Compose. Operasi insert, update, dan delete otomatis memicu UI terbaru tanpa refresh manual.
-
-## Struktur penting
-
 ```text
 app/src/main/java/com/mfadhilaslam0052_assesment/
 ├── data/
 │   ├── local/          # Room entity, DAO, database
-│   ├── preferences/    # DataStore
+│   ├── preferences/    # Jetpack DataStore
 │   └── repository/     # Offline repository
 ├── domain/
 │   ├── model/          # Model dan enum domain
@@ -82,8 +77,4 @@ app/src/main/java/com/mfadhilaslam0052_assesment/
     └── theme/          # Material 3 design system
 ```
 
-Penjelasan lengkap rubrik beserta bukti kode dan urutan demo tersedia di [`RUBRIK_100_POIN.md`](RUBRIK_100_POIN.md). Traceability teknis ringkas tetap tersedia di [`docs/RUBRIC_CHECKLIST.md`](docs/RUBRIC_CHECKLIST.md), sedangkan alur demo tersedia di [`docs/DEMO_GUIDE.md`](docs/DEMO_GUIDE.md).
-
-## Catatan demo
-
-Database sengaja kosong pada instalasi pertama agar assessor langsung melihat empty state. Tambahkan minimal tiga transaksi ketika demo agar sorting, ringkasan, list/grid, edit, dan delete dapat ditunjukkan dengan jelas.
+> **Catatan Demo:** Database sengaja dimulai dalam keadaan kosong pada instalasi pertama agar *empty state* terlihat. Tambahkan minimal 3 transaksi untuk mencoba fitur ringkasan saldo, pencarian, sorting, tampilan list/grid, edit, dan hapus.
