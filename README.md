@@ -5,8 +5,11 @@ Fundary adalah aplikasi pencatatan keuangan pribadi berbasis Android dengan pend
 ## Tangkapan Layar
 
 | Dashboard & Daftar Transaksi | Tambah / Edit Transaksi |
-| :---: | :---: |
-| [./docs/screenshots/dashboard.png] | [./docs/screenshots/form.png] |
+<img width="373" height="730" alt="image" src="https://github.com/user-attachments/assets/06446825-a25e-4cd9-9474-8dd505bf345b" />
+<img width="370" height="813" alt="image" src="https://github.com/user-attachments/assets/ac250360-a446-4bd9-bc8d-a4069cf66884" />
+<img width="390" height="836" alt="image" src="https://github.com/user-attachments/assets/c51bb106-d6a5-47a6-adbf-e50e8ede9123" />
+
+
 
 ## Masalah
 Banyak pengguna masih mencatat pemasukan dan pengeluaran secara manual atau tersebar di berbagai catatan, sehingga sulit memantau saldo bersih secara real-time, rentan lupa saat tidak ada koneksi internet, serta merepotkan saat mencari atau mengurutkan transaksi tertentu.
