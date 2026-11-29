@@ -82,18 +82,6 @@ app/src/main/java/com/mfadhilaslam0052_assesment/
     └── theme/          # Material 3 design system
 ```
 
-## Mapping rubrik 100 poin
-
-| Rubrik | Implementasi | Poin |
-| --- | --- | ---: |
-| Menampilkan data database | List + grid, 5 sorting, empty illustration, FAB-safe padding | 20 |
-| Menyimpan input | 6 komponen input, validasi, Toast, Room insert reaktif | 15 |
-| Update data | Form prefilled, validasi, Toast, Room update reaktif | 20 |
-| Hapus data | Overflow menu, dialog konfirmasi, Room delete reaktif | 15 |
-| Preferensi tampilan | DataStore dan menu toggle list/grid dinamis | 15 |
-| Navigasi | FAB → form, item → edit, Up/back → home | 15 |
-| **Total** | Semua kriteria tersedia | **100** |
-
 Penjelasan lengkap rubrik beserta bukti kode dan urutan demo tersedia di [`RUBRIK_100_POIN.md`](RUBRIK_100_POIN.md). Traceability teknis ringkas tetap tersedia di [`docs/RUBRIC_CHECKLIST.md`](docs/RUBRIC_CHECKLIST.md), sedangkan alur demo tersedia di [`docs/DEMO_GUIDE.md`](docs/DEMO_GUIDE.md).
 
 ## Catatan demo
